@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EV Availability</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:800px;
+padding:30px;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+box-shadow:0 0 25px #8e44ad;
+color:white;
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.ev-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.ev-card{
+padding:20px;
+border-radius:12px;
+background:rgba(255,255,255,0.1);
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 10px #8e44ad;
+}
+
+.ev-card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #8e44ad;
+}
+
+.low{
+background:rgba(255,0,0,0.2);
+cursor:not-allowed;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>EV Availability</h2>
+
+<div class="ev-grid">
+
+<div class="ev-card" onclick="bookEV(80)">
+<h3>EV 1</h3>
+<p>Battery : 80%</p>
+</div>
+
+<div class="ev-card" onclick="bookEV(65)">
+<h3>EV 2</h3>
+<p>Battery : 65%</p>
+</div>
+
+<div class="ev-card low">
+<h3>EV 3</h3>
+<p>Battery : 40%</p>
+</div>
+
+<div class="ev-card" onclick="bookEV(90)">
+<h3>EV 4</h3>
+<p>Battery : 90%</p>
+</div>
+
+<div class="ev-card low">
+<h3>EV 5</h3>
+<p>Battery : 35%</p>
+</div>
+
+<div class="ev-card" onclick="bookEV(70)">
+<h3>EV 6</h3>
+<p>Battery : 70%</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function bookEV(battery){
+
+if(battery >= 50){
+
+window.location.href="booking.html";
+
+}
+
+else{
+
+alert("EV battery too low");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

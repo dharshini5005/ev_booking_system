@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EV Booking Login</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+
+background:linear-gradient(135deg,#0f051d,#1a0033,#2d0066,#4b0082);
+color:white;
+}
+
+/* Glass Card */
+
+.login-card{
+
+width:350px;
+
+padding:40px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 0 25px rgba(170,0,255,0.6);
+
+text-align:center;
+
+}
+
+/* Title */
+
+h2{
+
+margin-bottom:25px;
+
+font-size:28px;
+
+color:#e0b3ff;
+
+}
+
+/* Inputs */
+
+input{
+
+width:100%;
+
+padding:12px;
+
+margin:12px 0;
+
+border:none;
+
+border-radius:10px;
+
+background:rgba(255,255,255,0.1);
+
+color:white;
+
+font-weight:bold;
+
+outline:none;
+
+}
+
+/* Button */
+
+button{
+
+width:100%;
+
+padding:12px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:10px;
+
+background:linear-gradient(90deg,#a64dff,#d580ff);
+
+color:white;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+box-shadow:0 0 15px #d580ff;
+
+transform:scale(1.05);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+<h2>Student Login</h2>
+
+<input id="id" placeholder="Student ID">
+
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<script>
+
+function login(){
+
+let id=document.getElementById("id").value
+let pass=document.getElementById("pass").value
+
+if(id=="12345" && pass=="ev123")
+{
+window.location="dashboard.html"
+}
+else
+{
+alert("Invalid Login")
+}
+
+}
+
+</script>
+
+</body>
+</html>

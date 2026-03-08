@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EV Dashboard</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f051d,#1a0033,#2d0066,#4b0082);
+color:white;
+}
+
+/* top bar */
+
+.topbar{
+padding:20px 40px;
+font-size:22px;
+font-weight:bold;
+}
+
+/* student card */
+
+.student-card{
+
+width:350px;
+
+margin:20px auto;
+
+padding:25px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 0 25px rgba(170,0,255,0.6);
+
+text-align:center;
+
+}
+
+.student-card h2{
+color:#e0b3ff;
+}
+
+.student-card p{
+font-weight:bold;
+}
+
+/* options */
+
+.container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+padding:40px;
+
+}
+
+/* cards */
+
+.card{
+
+background:rgba(255,255,255,0.05);
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 0 20px rgba(170,0,255,0.5);
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 35px #cc66ff;
+
+}
+
+.card h3{
+color:#e0b3ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="topbar">
+EV Student Dashboard
+</div>
+
+<!-- Student details -->
+
+<div class="student-card">
+
+<h2>Student Details</h2>
+
+<p>Name : Dharshini</p>
+
+<p>ID : 12345</p>
+
+<p>Department : BSc IT</p>
+
+<p>Status : Active</p>
+
+</div>
+
+<!-- options -->
+
+<div class="container">
+
+<div class="card" onclick="goBooking()">
+<h3>EV Booking</h3>
+<p>Book EV for travel</p>
+</div>
+
+<div class="card" onclick="goData()">
+<h3>Data Check</h3>
+<p>View booking statistics</p>
+</div>
+
+<div class="card" onclick="goAvailability()">
+<h3>EV Availability</h3>
+<p>Check EV vehicles</p>
+</div>
+
+</div>
+
+<script>
+
+function goBooking(){
+window.location="booking.html"
+}
+
+function goData(){
+window.location="data.html"
+}
+
+function goAvailability(){
+window.location="availability.html"
+}
+
+</script>
+
+</body>
+</html>

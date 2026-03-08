@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EV Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.container{
+width:650px;
+padding:30px;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+box-shadow:0 0 25px #4b5cff;
+text-align:center;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+background:#4b5cff;
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+canvas{
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 id="title">EV Usage - Time Based</h2>
+
+<canvas id="chart"></canvas>
+
+<button onclick="nextChart()">Next</button>
+
+</div>
+
+<script>
+
+let chartType = 0;
+let chart;
+
+function createChart(type){
+
+if(chart) chart.destroy();
+
+let dataConfig;
+
+if(type==="pie"){
+
+dataConfig={
+labels:["Morning","Afternoon","Evening"],
+datasets:[{
+data:[40,25,35],
+backgroundColor:["#4b5cff","#00c6ff","#8e44ad"]
+}]
+};
+
+}
+
+if(type==="bar"){
+
+dataConfig={
+labels:["Day Scholar","Hosteller"],
+datasets:[{
+label:"EV Users",
+data:[65,35],
+backgroundColor:["#27ae60","#f39c12"]
+}]
+};
+
+}
+
+if(type==="line"){
+
+dataConfig={
+labels:["Wed","Thu","Fri","Sat","Sun","Mon","Tue"],
+datasets:[{
+label:"Weekly Profit (₹)",
+data:[600,800,300,1000,700,900,1100],
+borderColor:"#4b5cff",
+backgroundColor:"#4b5cff",
+fill:false,
+tension:0.4
+}]
+};
+
+}
+
+chart=new Chart(document.getElementById("chart"),{
+
+type:type,
+data:dataConfig,
+
+options:{
+plugins:{
+legend:{
+labels:{color:"white"}
+}
+},
+scales:{
+x:{ticks:{color:"white"}},
+y:{ticks:{color:"white"}}
+}
+}
+
+});
+
+}
+
+createChart("pie");
+
+function nextChart(){
+
+chartType++;
+
+if(chartType===1){
+document.getElementById("title").innerText="EV Usage - User Type";
+createChart("bar");
+}
+
+else if(chartType===2){
+document.getElementById("title").innerText="Weekly EV Profit Trend";
+createChart("line");
+}
+
+else{
+chartType=0;
+document.getElementById("title").innerText="EV Usage - Time Based";
+createChart("pie");
+}
+
+}
+
+</script>
+
+</body>
+</html>

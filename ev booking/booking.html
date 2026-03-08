@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EV Booking</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:400px;
+padding:30px;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+box-shadow:0 0 25px #4b5cff;
+color:white;
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border-radius:8px;
+border:none;
+outline:none;
+font-size:15px;
+}
+
+select{
+background:#2b2b6b;
+color:white;
+}
+
+select option{
+color:black;
+background:white;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4b5cff;
+border:none;
+color:white;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3745ff;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+}
+
+.booking-list{
+margin-top:20px;
+max-height:200px;
+overflow:auto;
+}
+
+.booking-item{
+background:rgba(255,255,255,0.1);
+padding:10px;
+margin-bottom:10px;
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>EV Booking</h2>
+
+<input type="text" id="student" placeholder="Student Name">
+
+<select id="pickup">
+<option value="">Pickup Place</option>
+<option>1st Block</option>
+<option>2nd Block</option>
+<option>3rd Block</option>
+<option>4th Block</option>
+<option>5th Block</option>
+<option>6th Block</option>
+<option>7th Block</option>
+<option>8th Block</option>
+<option>9th Block</option>
+<option>10th Block</option>
+<option>Canteen</option>
+<option>Admin Block</option>
+<option>Main Gate</option>
+</select>
+
+<select id="drop">
+<option value="">Drop Place</option>
+<option>1st Block</option>
+<option>2nd Block</option>
+<option>3rd Block</option>
+<option>4th Block</option>
+<option>5th Block</option>
+<option>6th Block</option>
+<option>7th Block</option>
+<option>8th Block</option>
+<option>9th Block</option>
+<option>10th Block</option>
+<option>Canteen</option>
+<option>Admin Block</option>
+<option>Main Gate</option>
+</select>
+
+<button onclick="bookRide()">Book EV</button>
+
+<div class="result" id="amount"></div>
+
+<div class="booking-list" id="history"></div>
+
+</div>
+
+<script>
+
+let totalAmount=0;
+
+function calculateAmount(pick,drop){
+
+if(pick===drop) return 0;
+
+let base=20;
+
+if(pick.includes("Block") && drop.includes("Block")){
+return base;
+}
+
+if(pick==="Main Gate" || drop==="Main Gate"){
+return base+10;
+}
+
+if(pick==="Canteen" || drop==="Canteen"){
+return base+5;
+}
+
+if(pick==="Admin Block" || drop==="Admin Block"){
+return base+5;
+}
+
+return base;
+}
+
+function bookRide(){
+
+let student=document.getElementById("student").value;
+let pickup=document.getElementById("pickup").value;
+let drop=document.getElementById("drop").value;
+
+if(student==="" || pickup==="" || drop===""){
+alert("Fill all details");
+return;
+}
+
+let price=calculateAmount(pickup,drop);
+
+totalAmount+=price;
+
+document.getElementById("amount").innerHTML=
+"Ride Cost : ₹"+price+" | Total : ₹"+totalAmount;
+
+let booking=document.createElement("div");
+booking.className="booking-item";
+
+booking.innerHTML=
+"<b>"+student+"</b><br>"+
+pickup+" ➜ "+drop+"<br>"+
+"₹"+price;
+
+document.getElementById("history").appendChild(booking);
+
+}
+
+</script>
+
+</body>
+</html>
